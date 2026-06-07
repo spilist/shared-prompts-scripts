@@ -1,0 +1,11 @@
+.claude/
+.DS_Store
+
+# Secrets and personal per-script config (API keys, real device names,
+# Bluetooth addresses, internal endpoints). These stay on your machine only.
+.env
+*.local.lua
+
+# Charness workflow artifacts (goal / debug / spec scratchpads). Process memory,
+# not shareable product — kept on disk locally, out of the public repo.
+charness-artifacts/

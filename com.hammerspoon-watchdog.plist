@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  LaunchAgent template for the Hammerspoon proximity-lock external watchdog.
+
+  Install location:
+    ~/Library/LaunchAgents/com.hammerspoon-watchdog.plist
+
+  Before loading, replace __WATCHDOG_SH_PATH__ with the absolute path to the
+  hammerspoon_watchdog.sh script on this Mac (for example,
+  /Users/yourname/shared-prompts-scripts/hammerspoon_watchdog.sh).
+
+  Also replace __WATCHDOG_LOG_DIR__ with an absolute, per-user log directory for
+  this agent's stdout/stderr — your Logs folder is the natural home, e.g.
+  /Users/yourname/Library/Logs. launchd does NOT expand ~ or $HOME in these
+  paths, so they must be absolute. (Defaulting to world-writable /tmp let any
+  local user pre-create or symlink the log files; a user-owned directory avoids
+  that. The watchdog is silent on the happy path, so these files stay empty.)
+
+  Load with:
+    launchctl load  ~/Library/LaunchAgents/com.hammerspoon-watchdog.plist
+  Unload with:
+    launchctl unload ~/Library/LaunchAgents/com.hammerspoon-watchdog.plist
+
+  This agent runs the watchdog shell script every 30 seconds and at load time.
+  The shell script itself decides whether to actually do anything — if the
+  proximity-lock log is fresh, it exits immediately.
+
+  To temporarily disable the entire proximity-lock system (Lua script +
+  watchdog), create a flag file:
+    touch ~/.proximity-lock-disabled
+  To re-enable:
+    rm ~/.proximity-lock-disabled
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.hammerspoon-watchdog</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>__WATCHDOG_SH_PATH__</string>
+  </array>
+  <key>StartInterval</key>
+  <integer>30</integer>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>__WATCHDOG_LOG_DIR__/hammerspoon-watchdog.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>__WATCHDOG_LOG_DIR__/hammerspoon-watchdog.err.log</string>
+</dict>
+</plist>
